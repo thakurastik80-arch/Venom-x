@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080507">
+<title>VENOM X</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080507;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:22px;
+ border-bottom:1px solid #321017;
+}
+.logo{
+ color:#ff1838;font-size:25px;
+ font-weight:900;letter-spacing:4px;
+ text-shadow:0 0 15px red;
+}
+.status{color:#ff5268;font-size:11px}
+main{text-align:center;padding:35px 20px}
+h2{letter-spacing:5px;color:#ff304d}
+.sub{color:#927d82;margin-top:9px;font-size:12px}
+.reactor{
+ width:220px;height:220px;border-radius:50%;
+ border:2px solid #ff193d;
+ margin:55px auto 30px;
+ display:flex;align-items:center;
+ justify-content:center;
+ box-shadow:0 0 25px #a90024,
+ inset 0 0 30px #79001c;
+ animation:pulse 2s infinite;
+}
+.inner{
+ width:155px;height:155px;border-radius:50%;
+ border:2px solid #ff536b;
+ display:flex;align-items:center;
+ justify-content:center;
+ background:radial-gradient(#500014,#090507);
+ font-size:48px;
+ color:#ff2448;
+ text-shadow:0 0 20px red;
+}
+@keyframes pulse{
+ 50%{box-shadow:0 0 50px #ff002b,
+ inset 0 0 45px #a90024}
+}
+#message{
+ color:#ff7185;
+ font-size:14px;
+ min-height:25px;
+ margin:15px 0;
+}
+button{
+ background:#b90028;color:white;
+ border:1px solid #ff526b;
+ border-radius:30px;
+ padding:15px 28px;
+ font-size:14px;font-weight:bold;
+ letter-spacing:2px;
+ box-shadow:0 0 18px #8c001f;
+ cursor:pointer;
+}
+button:active{transform:scale(.96)}
+.panel{
+ background:#140b0f;
+ border:1px solid #42111f;
+ border-radius:15px;
+ padding:18px;margin:25px 0;
+ text-align:left;
+}
+.panel h3{color:#ff405b;margin-bottom:12px}
+#chat{
+ height:130px;overflow:auto;
+ color:#d9b9c0;font-size:13px;
+ line-height:1.8;
+}
+footer{color:#68545a;font-size:10px;padding:20px}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">VENOM X</div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+ <h2>WELCOME BACK</h2>
+ <p class="sub">YOUR PERSONAL AI INTELLIGENCE</p>
+
+ <div class="reactor">
+  <div class="inner">V</div>
+ </div>
+
+ <div id="message">VENOM SYSTEM READY</div>
+
+ <button onclick="startVoice()">ACTIVATE VOICE</button>
+
+ <div class="panel">
+  <h3>◈ SYSTEM STATUS</h3>
+  <p>AI CORE : <span style="color:#ff405b">READY</span></p>
+  <p>VOICE : READY</p>
+  <p>NETWORK : CONNECTED</p>
+  <p>VERSION : 1.0</p>
+ </div>
+
+ <div class="panel">
+  <h3>◈ CONVERSATION</h3>
+  <div id="chat">VENOM: I AM READY. GIVE ME A COMMAND.</div>
+ </div>
+</main>
+
+<footer align="center">
+ VENOM X © 2026 | BEYOND ARTIFICIAL INTELLIGENCE
+</footer>
+
+<script>
+const message=document.getElementById("message");
+const chat=document.getElementById("chat");
+
+function speak(text){
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang="hi-IN";
+ speech.rate=1;
+ speechSynthesis.cancel();
+ speechSynthesis.speak(speech);
+}
+
+function startVoice(){
+ const SR=window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+ if(!SR){
+ message.innerText="VOICE NOT SUPPORTED";
+ return;
+ }
+
+ const recognition=new SR();
+ recognition.lang="hi-IN";
+ recognition.start();
+
+ message.innerText="LISTENING...";
+
+ recognition.onresult=function(event){
+  const command=event.results[0][0].transcript;
+  chat.innerHTML+="<br>YOU: "+command;
+  processCommand(command);
+ };
+
+ recognition.onerror=function(){
+  message.innerText="VOICE ERROR - TRY AGAIN";
+ };
+}
+
+function processCommand(command){
+ message.innerText="VENOM THINKING...";
+
+ let reply="Main abhi development mode mein hoon. AI brain jald connect hoga.";
+
+ if(command.toLowerCase().includes("hello") ||
+ command.toLowerCase().includes("namaste")){
+  reply="Namaste! Main VENOM X hoon. Kaise madad kar sakta hoon?";
+ }
+ else if(command.toLowerCase().includes("naam")){
+  reply="Mera naam VENOM X hai.";
+ }
+ else if(command.toLowerCase().includes("time")){
+  reply="Abhi "+new Date().toLocaleTimeString("en-IN")+" baj rahe hain.";
+ }
+
+ chat.innerHTML+="<br>VENOM: "+reply;
+ message.innerText="VENOM ACTIVE";
+ speak(reply);
+}
+</script>
+</body>
+</html>
